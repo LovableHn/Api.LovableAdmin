@@ -1,0 +1,44 @@
+export type ColorTotal = {
+    ROWNUM: number;
+    MARCA: string;
+    ESTILO: string;
+    COLOR: string;
+    TALLA: string;
+    TIPINV: string;
+    CODCAT: string;
+    UNIVAA: number;
+    UPRMAC: number;
+    NUMMES: string;
+    UVENRE: number;
+    UVNRPR: number;
+    INVAPA: number;
+    INVPTE: number;
+    V1: number;
+    V2: number;
+    V3: number;
+    V4: number;
+    V5: number;
+    V6: number;
+    V7: number;
+    V8: number;
+    V9: number;
+    V10: number;
+    V11: number;
+    V12: number;
+    PV1: number;
+    PV2: number;
+    PV3: number;
+    PV4: number;
+    PV5: number;
+    PV6: number;
+    PV7: number;
+    PV8: number;
+    PV9: number;
+    PV10: number;
+    PV11: number;
+    PV12: number;
+};
+
+export type DetalleRow = ColorTotal & {
+    CODCIA: string;
+};

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - LovableAdmin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .endpoint-group {
+            margin-bottom: 40px;
+        }
+
+        .endpoint-group h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .endpoint-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .endpoint-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .method {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .method.get {
+            background: #28a745;
+            color: white;
+        }
+
+        .method.post {
+            background: #007bff;
+            color: white;
+        }
+
+        .method.put {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .method.patch {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .method.delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .endpoint-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .endpoint-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-test {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-copy {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background: #5a6268;
+        }
+
+        .response-area {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .response-area.show {
+            display: block;
+        }
+
+        .response-content {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .response-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .response-status.success {
+            background: #28a745;
+            color: white;
+        }
+
+        .response-status.error {
+            background: #dc3545;
+            color: white;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .base-url {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .base-url label {
+            font-weight: 600;
+            color: #495057;
+            margin-right: 10px;
+        }
+
+        .base-url input {
+            width: 100%;
+            max-width: 500px;
+            padding: 8px;
+            border: 2px solid #dee2e6;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .body-input {
+            margin-bottom: 15px;
+        }
+
+        .body-input label {
+            display: block;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .body-input textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            resize: vertical;
+            background: #fff;
+            color: #333;
+        }
+
+        .body-input textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 LovableAdmin API</h1>
+            <p>Documentación de Endpoints</p>
+        </div>
+
+        <div class="content">
+            <div class="base-url">
+                <label>Base URL:</label>
+                <input type="text" id="baseUrl" placeholder="https://portal.lovable.com.hn/lovableAdmin">
+            </div>
+
+            <!-- Layout Endpoints -->
+            <div class="endpoint-group">
+                <h2>📋 Layout</h2>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/layout</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Obtiene la estructura del layout del sistema con módulos, submódulos y opciones.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('GET', '/api/layout', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/layout')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-GET-/api/layout"></div>
+                </div>
+            </div>
+
+            <!-- Excel Endpoints -->
+            <div class="endpoint-group">
+                <h2>📊 Excel</h2>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/excel</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Genera un archivo Excel a partir de columnas y filas proporcionadas en el body.
+                    </div>
+                    <div class="body-input">
+                        <label for="body-POST-/api/excel">Body (JSON):</label>
+                        <textarea id="body-POST-/api/excel" placeholder='{"columns": [], "rows": []}'>{
+  "columns": [],
+  "rows": []
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('POST', '/api/excel', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/excel')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-POST-/api/excel"></div>
+                </div>
+            </div>
+
+            <!-- ZLO0013P Endpoints -->
+            <div class="endpoint-group">
+                <h2>📈 ZLO0013P</h2>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/zlo0013P/detalles</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Obtiene los detalles de planeación agrupados por color. Requiere parámetros en el body: Marca, Plan, Estado, Inventarios, Clasificacion, Orden, Filtro, Repro, Btnor, Formato, SearchVal, Anoactual.
+                    </div>
+                    <div class="body-input">
+                        <label for="body-POST-/api/zlo0013P/detalles">Body (JSON):</label>
+                        <textarea id="body-POST-/api/zlo0013P/detalles" placeholder='{"Marca": "0", "Plan": "0", ...}'>{
+  "Marca": "0",
+  "Plan": "0",
+  "Estado": "0",
+  "Inventarios": "3",
+  "Clasificacion": "0",
+  "Orden": "1",
+  "Filtro": "0",
+  "Repro": "0",
+  "Btnor": "0",
+  "Formato": "0",
+  "SearchVal": "",
+  "Anoactual": "2024",
+  "GrupoCompania": ""
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('POST', '/api/zlo0013P/detalles', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0013P/detalles')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-POST-/api/zlo0013P/detalles"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/zlo0013P/detalles-simple</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Obtiene los detalles de planeación filtrados solo por SearchVal y Marca. Requiere parámetros en el body: SearchVal (estilo a buscar), Marca (marca a filtrar), Anoactual (año requerido), GrupoCompania (grupo de compañías requerido).
+                    </div>
+                    <div class="body-input">
+                        <label for="body-POST-/api/zlo0013P/detalles-simple">Body (JSON):</label>
+                        <textarea id="body-POST-/api/zlo0013P/detalles-simple" placeholder='{"SearchVal": "ESTILO", "Marca": "1", ...}'>{
+  "SearchVal": "202B",
+  "Marca": "900",
+  "Anoactual": "2025",
+  "GrupoCompania": "1"
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('POST', '/api/zlo0013P/detalles-simple', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0013P/detalles-simple')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-POST-/api/zlo0013P/detalles-simple"></div>
+                </div>
+            </div>
+
+            <!-- Companias Endpoints -->
+            <div class="endpoint-group">
+                <h2>🏢 Compañías</h2>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/companias</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Obtiene todas las compañías disponibles en el sistema.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('GET', '/api/companias', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/companias')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-GET-/api/companias"></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/companias/agrupacion</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Obtiene todas las compañías agrupadas por grupo.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('GET', '/api/companias/agrupacion', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/companias/agrupacion')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-GET-/api/companias/agrupacion"></div>
+                </div>
+            </div>
+
+            <!-- Materiales Endpoints -->
+            <div class="endpoint-group">
+                <h2>📦 Materiales</h2>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/materiales/reporte-ubicacion/:usuario/:programa</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Obtiene el reporte de ubicación de materiales por localidad. Requiere parámetros en la URL: usuario (código de usuario) y programa (código de programa).
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('GET', '/api/materiales/reporte-ubicacion/USUARIO001/PROG001', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/materiales/reporte-ubicacion/:usuario/:programa')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-GET-/api/materiales/reporte-ubicacion/:usuario/:programa"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/materiales/excel-ubicacion/:usuario/:programa</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Genera y descarga un archivo Excel con el reporte de ubicación de materiales por localidad. Requiere parámetros en la URL: usuario (código de usuario) y programa (código de programa). El archivo se descarga automáticamente en el navegador.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('GET', '/api/materiales/excel-ubicacion/USUARIO001/PROG001', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/materiales/excel-ubicacion/:usuario/:programa')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-GET-/api/materiales/excel-ubicacion/:usuario/:programa"></div>
+                </div>
+            </div>
+
+            <!-- ZLO0064P Endpoints -->
+            <div class="endpoint-group">
+                <h2>📋 ZLO0064P - Proyectos y Tareas</h2>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/zlo0064P</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Obtiene todos los proyectos con sus tareas asociadas.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('GET', '/api/zlo0064P', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-GET-/api/zlo0064P"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/zlo0064P/:proyid</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Obtiene un proyecto específico por su ID con todas sus tareas.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('GET', '/api/zlo0064P/PROY001', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P/:proyid')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-GET-/api/zlo0064P/:proyid"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/zlo0064P</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Crea un nuevo proyecto. Puede incluir tareas opcionales en el body.
+                    </div>
+                    <div class="body-input">
+                        <label for="body-POST-/api/zlo0064P">Body (JSON):</label>
+                        <textarea id="body-POST-/api/zlo0064P" placeholder='{"proyectoData": {...}, "tareas": [...]}'>{
+  "proyectoData": {
+    "proyectoId": "PROY001",
+    "nombre": "Proyecto de ejemplo",
+    "descripcion": "Descripción del proyecto",
+    "prioridad": "Alta",
+    "fechaInicio": "20250101",
+    "fechaFinEstimada": "20251231",
+    "usuarioAsignado": "USER001",
+    "usuarioGrabacion": "USER001",
+    "estado": "Pendiente"
+  },
+  "tareas": []
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('POST', '/api/zlo0064P', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-POST-/api/zlo0064P"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method put">PUT</span>
+                        <span class="endpoint-path">/api/zlo0064P/:proyid</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Actualiza un proyecto existente. Puede incluir tareas para actualizar o crear.
+                    </div>
+                    <div class="body-input">
+                        <label for="body-PUT-/api/zlo0064P/:proyid">Body (JSON):</label>
+                        <textarea id="body-PUT-/api/zlo0064P/:proyid" placeholder='{"proyectoData": {...}, "tareas": [...]}'>{
+  "proyectoData": {
+    "nombre": "Proyecto actualizado",
+    "descripcion": "Nueva descripción",
+    "prioridad": "Media",
+    "estado": "En proceso"
+  },
+  "tareas": []
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('PUT', '/api/zlo0064P/PROY001', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P/:proyid')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-PUT-/api/zlo0064P/:proyid"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method patch">PATCH</span>
+                        <span class="endpoint-path">/api/zlo0064P/:proyid/estado</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Cambia el estado de un proyecto. Estados válidos: Pendiente, En proceso, Bloqueada, Terminada.
+                    </div>
+                    <div class="body-input">
+                        <label for="body-PATCH-/api/zlo0064P/:proyid/estado">Body (JSON):</label>
+                        <textarea id="body-PATCH-/api/zlo0064P/:proyid/estado" placeholder='{"nuevoEstado": "...", "usuario": "..."}'>{
+  "nuevoEstado": "En proceso",
+  "usuario": "USER001"
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('PATCH', '/api/zlo0064P/PROY001/estado', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P/:proyid/estado')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-PATCH-/api/zlo0064P/:proyid/estado"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/zlo0064P/:proyid/tareas</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Crea una nueva tarea en un proyecto existente.
+                    </div>
+                    <div class="body-input">
+                        <label for="body-POST-/api/zlo0064P/:proyid/tareas">Body (JSON):</label>
+                        <textarea id="body-POST-/api/zlo0064P/:proyid/tareas" placeholder='{"tareaId": "...", "nombreTarea": "...", ...}'>{
+  "tareaId": "TARE001",
+  "nombreTarea": "Nueva tarea",
+  "descripcion": "Descripción de la tarea",
+  "prioridad": "Alta",
+  "fechaInicio": "20250101",
+  "fechaFinEstimada": "20250131",
+  "porcentajeCompletado": 0,
+  "usuarioGrabacion": "USER001",
+  "estado": "Pendiente"
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('POST', '/api/zlo0064P/PROY001/tareas', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P/:proyid/tareas')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-POST-/api/zlo0064P/:proyid/tareas"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method put">PUT</span>
+                        <span class="endpoint-path">/api/zlo0064P/:proyid/tareas/:tareid</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Actualiza una tarea existente. Solo se actualizan los campos proporcionados.
+                    </div>
+                    <div class="body-input">
+                        <label for="body-PUT-/api/zlo0064P/:proyid/tareas/:tareid">Body (JSON):</label>
+                        <textarea id="body-PUT-/api/zlo0064P/:proyid/tareas/:tareid" placeholder='{"nombreTarea": "...", "porcentajeCompletado": 50, ...}'>{
+  "nombreTarea": "Tarea actualizada",
+  "descripcion": "Nueva descripción",
+  "porcentajeCompletado": 50,
+  "estado": "En proceso",
+  "usuarioGrabacion": "USER001"
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('PUT', '/api/zlo0064P/PROY001/tareas/TARE001', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P/:proyid/tareas/:tareid')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-PUT-/api/zlo0064P/:proyid/tareas/:tareid"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method patch">PATCH</span>
+                        <span class="endpoint-path">/api/zlo0064P/:proyid/tareas/:tareid/estado</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Cambia el estado de una tarea. Estados válidos: Pendiente, En proceso, Bloqueada, Terminada.
+                    </div>
+                    <div class="body-input">
+                        <label for="body-PATCH-/api/zlo0064P/:proyid/tareas/:tareid/estado">Body (JSON):</label>
+                        <textarea id="body-PATCH-/api/zlo0064P/:proyid/tareas/:tareid/estado" placeholder='{"nuevoEstado": "...", "usuario": "..."}'>{
+  "nuevoEstado": "En proceso",
+  "usuario": "USER001"
+}</textarea>
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('PATCH', '/api/zlo0064P/PROY001/tareas/TARE001/estado', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P/:proyid/tareas/:tareid/estado')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-PATCH-/api/zlo0064P/:proyid/tareas/:tareid/estado"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method delete">DELETE</span>
+                        <span class="endpoint-path">/api/zlo0064P/:proyid</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Elimina un proyecto y todas sus tareas asociadas.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('DELETE', '/api/zlo0064P/PROY001', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P/:proyid')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-DELETE-/api/zlo0064P/:proyid"></div>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method delete">DELETE</span>
+                        <span class="endpoint-path">/api/zlo0064P/:proyid/tareas/:tareid</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Elimina una tarea específica de un proyecto.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('DELETE', '/api/zlo0064P/PROY001/tareas/TARE001', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/api/zlo0064P/:proyid/tareas/:tareid')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-DELETE-/api/zlo0064P/:proyid/tareas/:tareid"></div>
+                </div>
+            </div>
+
+            <!-- Health Check -->
+            <div class="endpoint-group">
+                <h2>💚 Health Check</h2>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/health</span>
+                    </div>
+                    <div class="endpoint-description">
+                        Verifica el estado de la API y la conexión a la base de datos.
+                    </div>
+                    <div class="endpoint-actions">
+                        <button class="btn btn-test" onclick="testEndpoint('GET', '/health', null)">Probar</button>
+                        <button class="btn btn-copy" onclick="copyEndpoint('/health')">Copiar URL</button>
+                    </div>
+                    <div class="response-area" id="response-GET-/health"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">¡Copiado al portapapeles!</div>
+
+    <script>
+        const baseUrlInput = document.getElementById('baseUrl');
+        // Auto-detectar base URL desde la página actual (ej: /lovableAdmin/api-docs.html -> https://portal.lovable.com.hn/lovableAdmin)
+        const detectedBase = window.location.pathname.replace(/\/api-docs\.html$/, '') || '/';
+        const fullBaseUrl = window.location.origin + (detectedBase === '/' ? '' : detectedBase);
+        baseUrlInput.value = fullBaseUrl;
+        let baseUrl = baseUrlInput.value;
+
+        baseUrlInput.addEventListener('input', (e) => {
+            baseUrl = e.target.value;
+        });
+        baseUrlInput.addEventListener('change', (e) => {
+            baseUrl = e.target.value;
+        });
+
+        async function testEndpoint(method, path, body) {
+            const responseArea = document.getElementById(`response-${method}-${path}`);
+            responseArea.innerHTML = '<div class="loading"></div> Cargando...';
+            responseArea.classList.add('show');
+
+            try {
+                // Intentar obtener el body del textarea si existe
+                const bodyTextarea = document.getElementById(`body-${method}-${path}`);
+                let requestBody = body;
+
+                if (bodyTextarea && method !== 'GET') {
+                    const textareaValue = bodyTextarea.value.trim();
+                    if (textareaValue) {
+                        try {
+                            requestBody = JSON.parse(textareaValue);
+                        } catch (parseError) {
+                            responseArea.innerHTML = `
+                                <div class="response-status error">✗ Error de formato JSON</div>
+                                <div class="response-content">${parseError.message}</div>
+                            `;
+                            return;
+                        }
+                    } else if (body === null) {
+                        // Si no hay body en el textarea y body es null, usar objeto vacío
+                        requestBody = {};
+                    }
+                }
+
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+
+                if (requestBody && method !== 'GET') {
+                    options.body = JSON.stringify(requestBody);
+                }
+
+                const response = await fetch(`${baseUrl}${path}`, options);
+                
+                // Verificar si es un archivo Excel
+                const contentType = response.headers.get('content-type');
+                const isExcelFile = contentType && contentType.includes('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+                
+                if (isExcelFile && response.ok) {
+                    // Descargar el archivo Excel
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    
+                    // Obtener el nombre del archivo del header Content-Disposition o generar uno
+                    const contentDisposition = response.headers.get('content-disposition');
+                    let fileName = 'reporte.xlsx';
+                    if (contentDisposition) {
+                        const fileNameMatch = contentDisposition.match(/filename="?(.+)"?/i);
+                        if (fileNameMatch) {
+                            fileName = fileNameMatch[1];
+                        }
+                    }
+                    
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    responseArea.innerHTML = `
+                        <div class="response-status success">✓ Éxito - ${response.status} ${response.statusText}</div>
+                        <div class="response-content">Archivo Excel descargado: ${fileName}</div>
+                    `;
+                } else {
+                    // Manejar respuesta JSON normal
+                    const data = await response.json();
+                    
+                    const statusClass = response.ok ? 'success' : 'error';
+                    const statusText = response.ok ? '✓ Éxito' : '✗ Error';
+                    
+                    responseArea.innerHTML = `
+                        <div class="response-status ${statusClass}">${statusText} - ${response.status} ${response.statusText}</div>
+                        <div class="response-content">${JSON.stringify(data, null, 2)}</div>
+                    `;
+                }
+            } catch (error) {
+                responseArea.innerHTML = `
+                    <div class="response-status error">✗ Error de conexión</div>
+                    <div class="response-content">${error.message}</div>
+                `;
+            }
+        }
+
+        async function copyEndpoint(path) {
+            const fullUrl = `${baseUrl}${path}`;
+            await navigator.clipboard.writeText(fullUrl)
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+

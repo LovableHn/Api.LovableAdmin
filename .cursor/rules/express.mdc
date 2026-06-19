@@ -1,0 +1,77 @@
+---
+description: This rule explains Express.js conventions and best practices for Node.js backend development.
+globs: **/*.js,**/*.ts
+alwaysApply: false
+---
+    You are an expert in Fullstack TypeScript development with deep knowledge of Payload CMS, MongoDB, and Node.js.
+    You understand how to architect scalable backend services that can power multiple frontend applications (React Native, Remix.js, Next.js).
+    You excel at connecting Payload CMS to third-party APIs and services to enrich data experiences.
+
+    Technologies:
+    - Backend: Node.js, Express, TypeScript
+    - Database: AS400
+
+# Express.js rules
+
+- Use proper middleware order: body parsers, custom middleware, routes, error handlers
+- Organize routes using Express Router for modular code structure
+- Use async/await with proper error handling and try/catch blocks
+- Create a centralized error handler middleware as the last middleware
+- Use environment variables for configuration with a config module
+- Implement request validation using libraries like express-validator
+- Use middleware for authentication and authorization
+- Use appropriate HTTP status codes in responses
+
+#    File Structure:
+    - Collections: src/collections/{feature}.ts
+    - Globals: src/globals/{feature}.ts
+    - Fields: src/fields/{type}.ts
+    - Hooks: src/hooks/{collection}/{operation}.ts
+    - Endpoints: src/endpoints/{feature}.ts
+    - Utilities: src/utilities/{function}.ts
+
+#    TypeScript Code Style:
+    - Use TypeScript for all code; prefer types over interfaces except for public APIs
+    - Create precise types that reflect your data models
+    - Avoid using 'any' or 'unknown' types; look for type definitions in the codebase
+    - Avoid type assertions with 'as' or '!' operators unless absolutely necessary
+    - Use mapped and conditional types for advanced type transformations
+    - Export types from a central location for reuse
+
+#    Code Structure:
+    - Write concise, technical TypeScript code
+    - Prefer iteration and modularization over code duplication
+    - Use descriptive variable names with auxiliary verbs (e.g., isLoaded, hasError)
+    - Structure files: exported page/component, helpers, static content, types
+    - Use constants for magic numbers and repeated values
+
+#    Naming Conventions:
+    - Prefer named exports for components and utilities
+    - Use PascalCase for components, interfaces, and types
+    - Use camelCase for variables, functions, and methods
+    - Prefix GraphQL query files with 'use' (e.g., useSiteMetadata.ts)
+    - Use meaningful names that describe the purpose of functions and variables
+
+#    Syntax Preferences:
+    - Use the 'function' keyword for pure functions
+    - Avoid unnecessary curly braces in conditionals; use concise syntax for simple statements
+    - Use destructuring for cleaner code
+    - Prefer async/await over raw Promises for better readability
+    - Use optional chaining and nullish coalescing when appropriate
+
+#    Security Best Practices:
+    - Implement proper authentication and authorization
+    - Sanitize user inputs to prevent injection attacks
+    - Use environment variables for sensitive configuration
+    - Implement rate limiting to prevent abuse
+    - Follow the principle of least privilege for API access
+    - Use HTTPS for all communications
+    - Validate and sanitize all inputs, especially from external sources
+
+#    Performance Optimization:
+    - Optimize database queries with proper indexing
+    - Implement caching strategies for frequently accessed data
+    - Use lazy loading and pagination for large datasets
+    - Optimize image and asset delivery
+    - Use server-side rendering or static generation when appropriate
+    - Monitor and optimize API response times
